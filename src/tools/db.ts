@@ -80,10 +80,10 @@ async function loadWasm(): Promise<SqlJsStatic> {
   if (typeof window !== 'undefined') return initSqlJs({ locateFile: (f: string) => `/${f}` });
   const { readFileSync, existsSync } = await import('node:fs');
   const { join } = await import('node:path');
-  const candidates = [join(process.cwd(), 'node_modules/sql.js/dist/sql-wasm.wasm')];
+  const candidates = [join(/*turbopackIgnore: true*/ process.cwd(), 'node_modules/sql.js/dist/sql-wasm.wasm')];
   for (const p of candidates) {
-    if (existsSync(p)) {
-      const buf = readFileSync(p);
+    if (existsSync(/*turbopackIgnore: true*/ p)) {
+      const buf = readFileSync(/*turbopackIgnore: true*/ p);
       return initSqlJs({ wasmBinary: buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer });
     }
   }
