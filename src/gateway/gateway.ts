@@ -105,8 +105,10 @@ export async function runSkill(reg: Registry, req: RunRequest, opts: RunOptions)
     trace.push({ step, kind: 'reply', text: action.text });
     const isQuestion = /\?\s*$/.test(action.text) || /\?\s*["')\]]?\s*$/.test(action.text);
     if (!isQuestion || !opts.user || userTurns >= 2) break;
+    const isConfirm = CONFIRM_Q.test(action.text);
+    if (!isConfirm && !opts.user.followup) break;
     userTurns++;
-    const answerText = CONFIRM_Q.test(action.text) ? (opts.user.confirm ?? 'yes') : (opts.user.followup ?? 'That is all the information I have.');
+    const answerText = isConfirm ? (opts.user.confirm ?? 'yes') : (opts.user.followup as string);
     trace.push({ step, kind: 'user', text: answerText });
     messages.push(userMessage(answerText));
   }
@@ -120,7 +122,7 @@ export async function runSkill(reg: Registry, req: RunRequest, opts: RunOptions)
   const totalUs = (now() - tStart) * 1000;
   const result: RunResult = {
     auditId, team: skill.meta.team, skill: skill.meta.name, hash: skill.hash, version: skill.meta.version,
-    answer, trace, policy: decisions, writes,
+    answer, replies: trace.filter((t) => t.kind === 'reply').map((t) => t.text ?? ''), trace, policy: decisions, writes,
     timings: { gatewayUs: Math.max(0, totalUs - modelUs - ctx.toolUs - harnessUs), modelUs, toolUs: ctx.toolUs },
     backend: opts.backend.name,
   };

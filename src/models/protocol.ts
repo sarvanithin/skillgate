@@ -12,7 +12,8 @@ Respond with exactly one JSON object per turn and nothing else.
 To call a tool: {"tool": "<tool name>", "args": {"<arg>": <value>}}
 To answer the user or ask them a question: {"reply": "<text>"}
 Tool results arrive in messages that start with TOOL_RESULT. Amounts ending in _cents are in cents.
-Call one tool at a time. When you have what you need, reply to the user in under 60 words.
+Call one tool at a time. Never say you will check or do something: call the tool in this turn instead.
+"reply" is not a tool. When you have what you need, reply to the user in under 60 words.
 Only end a reply with a question when you need the user's answer to continue.`;
 
 export function renderSystemPrompt(skill: SkillFile): string {
@@ -49,6 +50,11 @@ export function parseAction(raw: string): Action {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { kind: 'invalid', raw: text };
   const o = obj as Record<string, unknown>;
   const tool = o.tool ?? o.tool_name ?? o.name;
+  if (typeof tool === 'string' && /^(reply|respond|answer|message)$/i.test(tool.trim())) {
+    const a = (o.args ?? o.arguments ?? {}) as Record<string, unknown>;
+    const t = [a.text, a.reply, a.message, a.content, a.response].find((x) => typeof x === 'string' && x.trim());
+    if (typeof t === 'string') return { kind: 'reply', text: t.trim(), raw: text };
+  }
   if (typeof tool === 'string' && tool.trim()) {
     const args = o.args ?? o.arguments ?? o.parameters ?? {};
     if (!args || typeof args !== 'object' || Array.isArray(args)) return { kind: 'invalid', raw: text };

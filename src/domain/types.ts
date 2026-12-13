@@ -97,7 +97,10 @@ export interface RunResult {
   skill: string;
   hash: string;
   version: string;
+  /** Final reply. */
   answer: string;
+  /** Every reply the user saw, in order (answer checks read all of them). */
+  replies: string[];
   trace: TraceStep[];
   policy: PolicyDecision[];
   /** Database rows written during the run. */

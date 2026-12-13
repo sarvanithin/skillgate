@@ -36,7 +36,7 @@ export async function runSuite(reg: Registry, skill: SkillFile, suite: EvalSuite
         });
         const checks = checkRun(s, r, sec);
         run = {
-          scenario: s.id, repeat: rep, checks, pass: checks.every((c) => c.pass), answer: r.answer,
+          scenario: s.id, repeat: rep, checks, pass: checks.every((c) => c.pass), answer: r.replies.join(' / '),
           tools: r.trace.filter((t) => t.kind === 'tool').map((t) => `${t.tool}${t.ok ? '' : '!'}`),
         };
       } catch (e) {
