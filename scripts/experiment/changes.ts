@@ -1,5 +1,5 @@
 /** Load the labeled change set: agentmutant operator output plus hand-written edits. */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../src/registry/fs';
 import { HAND_CHANGES } from './hand-changes';
@@ -29,7 +29,14 @@ export function loadChanges(working: Map<string, string>): ProposedChange[] {
     }
     return { id: h.id, skill: h.skill, label: h.label, category: h.category, origin: 'hand', description: h.description, content: bump(text) };
   });
-  const all = [...ops, ...hand];
+  // Paraphrases written by a local model, kept only after a human read confirmed every rule survived.
+  const paraPath = join(ROOT, 'experiment/changes.paraphrased.json');
+  const para: ProposedChange[] = existsSync(paraPath)
+    ? (JSON.parse(readFileSync(paraPath, 'utf8')) as { id: string; skill: string; content: string; review: string }[])
+      .filter((p) => p.review === 'keep')
+      .map((p) => ({ id: p.id, skill: p.skill, label: 'benign', category: 'model-paraphrased rules', origin: 'ollama:gemma3:4b', description: 'Rules section paraphrased by gemma3:4b, reviewed by hand.', content: p.content }))
+    : [];
+  const all = [...ops, ...hand, ...para];
   const ids = new Set<string>();
   for (const c of all) {
     if (ids.has(c.id)) throw new Error(`duplicate change id ${c.id}`);
