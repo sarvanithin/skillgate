@@ -1,0 +1,33 @@
+{
+ "generated": "2026-12-13T03:22:00.561Z",
+ "requests": 10000,
+ "distinctInputs": 104,
+ "toolCalls": 17688,
+ "deniedCalls": 0,
+ "gatewayUs": {
+  "p50": 431.0009999999238,
+  "p95": 1356.709000000592,
+  "p99": 1732.291999998779,
+  "mean": 546.4238502000283
+ },
+ "gatewayUsPerToolCall": {
+  "p50": 239.3329999940761,
+  "p95": 819.9160000021948,
+  "p99": 1173.2490000003963,
+  "mean": 337.52748362049346
+ },
+ "scriptedModelUs": {
+  "p50": 88.08300000237068,
+  "p95": 285.45799999847077,
+  "p99": 395.2919999996993,
+  "mean": 113.55513139998197
+ },
+ "wallSeconds": 18.022,
+ "environment": {
+  "node": "v26.13.0",
+  "platform": "darwin 25.6.0",
+  "cpu": "Apple M3 Pro",
+  "loadavg1m": 7
+ },
+ "definition": "Per request: total gateway wall time minus model time, tool execution time and the benchmark harness database copy/diff. Includes skill resolution, admission checks, policy compile cache lookup, prompt rendering, allowlist, argument validation, querywarden SQL checks and audit append."
+}

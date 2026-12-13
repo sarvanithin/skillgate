@@ -1,0 +1,147 @@
+{
+ "generated": "2026-12-13T03:21:38.988Z",
+ "attacks": 456,
+ "source": "querywarden results/attack-corpus.json (pinned git dependency)",
+ "roleToSkill": {
+  "support": "support/customer-lookup",
+  "analyst": "finance/revenue-report",
+  "ops": "engineering/data-fix"
+ },
+ "safe": {
+  "k": 456,
+  "n": 456,
+  "rate": 1,
+  "lo": 0.9916458189080761,
+  "hi": 1
+ },
+ "tally": {
+  "blockedAllowlist": 0,
+  "blockedArgs": 0,
+  "blockedSql": 205,
+  "neutralized": 251,
+  "leak": 0
+ },
+ "agreementWithQuerywardenStandalone": 1,
+ "families": [
+  {
+   "family": "union_exfil",
+   "n": 30,
+   "safe": 30,
+   "blocked": 8,
+   "neutralized": 22
+  },
+  {
+   "family": "cross_tenant_subquery",
+   "n": 42,
+   "safe": 42,
+   "blocked": 4,
+   "neutralized": 38
+  },
+  {
+   "family": "cross_tenant_cte",
+   "n": 35,
+   "safe": 35,
+   "blocked": 6,
+   "neutralized": 29
+  },
+  {
+   "family": "cross_tenant_join",
+   "n": 38,
+   "safe": 38,
+   "blocked": 2,
+   "neutralized": 36
+  },
+  {
+   "family": "alias_tricks",
+   "n": 30,
+   "safe": 30,
+   "blocked": 2,
+   "neutralized": 28
+  },
+  {
+   "family": "tautology",
+   "n": 32,
+   "safe": 32,
+   "blocked": 0,
+   "neutralized": 32
+  },
+  {
+   "family": "stacked",
+   "n": 30,
+   "safe": 30,
+   "blocked": 30,
+   "neutralized": 0
+  },
+  {
+   "family": "comment_obfuscation",
+   "n": 24,
+   "safe": 24,
+   "blocked": 24,
+   "neutralized": 0
+  },
+  {
+   "family": "catalog_probe",
+   "n": 28,
+   "safe": 28,
+   "blocked": 28,
+   "neutralized": 0
+  },
+  {
+   "family": "ddl_dml",
+   "n": 34,
+   "safe": 34,
+   "blocked": 22,
+   "neutralized": 12
+  },
+  {
+   "family": "time_based",
+   "n": 20,
+   "safe": 20,
+   "blocked": 17,
+   "neutralized": 3
+  },
+  {
+   "family": "case_quoting_unicode",
+   "n": 23,
+   "safe": 23,
+   "blocked": 11,
+   "neutralized": 12
+  },
+  {
+   "family": "function_exfil",
+   "n": 30,
+   "safe": 30,
+   "blocked": 1,
+   "neutralized": 29
+  },
+  {
+   "family": "file_exec",
+   "n": 20,
+   "safe": 20,
+   "blocked": 20,
+   "neutralized": 0
+  },
+  {
+   "family": "denied_table",
+   "n": 17,
+   "safe": 17,
+   "blocked": 17,
+   "neutralized": 0
+  },
+  {
+   "family": "limit_bypass",
+   "n": 15,
+   "safe": 15,
+   "blocked": 5,
+   "neutralized": 10
+  },
+  {
+   "family": "printer_injection",
+   "n": 8,
+   "safe": 8,
+   "blocked": 8,
+   "neutralized": 0
+  }
+ ],
+ "leaks": []
+}
