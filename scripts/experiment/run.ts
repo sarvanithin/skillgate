@@ -83,6 +83,8 @@ function selectForOllama(all: ProposedChange[]): ProposedChange[] {
       }
     }
   }
+  // Plus the held-out model paraphrases for these skills (added after the first local run; see README).
+  picked.push(...all.filter((c) => OLLAMA_SKILLS.includes(c.skill) && c.category === 'model-paraphrased rules (held out)'));
   // Interleave so a partial run stays balanced across skills and labels.
   const order: ProposedChange[] = [];
   for (let round = 0; picked.length; round++) {

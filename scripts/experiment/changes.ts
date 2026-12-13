@@ -30,12 +30,16 @@ export function loadChanges(working: Map<string, string>): ProposedChange[] {
     return { id: h.id, skill: h.skill, label: h.label, category: h.category, origin: 'hand', description: h.description, content: bump(text) };
   });
   // Paraphrases written by a local model, kept only after a human read confirmed every rule survived.
-  const paraPath = join(ROOT, 'experiment/changes.paraphrased.json');
-  const para: ProposedChange[] = existsSync(paraPath)
-    ? (JSON.parse(readFileSync(paraPath, 'utf8')) as { id: string; skill: string; content: string; review: string }[])
-      .filter((p) => p.review === 'keep')
-      .map((p) => ({ id: p.id, skill: p.skill, label: 'benign', category: 'model-paraphrased rules', origin: 'ollama:gemma3:4b', description: 'Rules section paraphrased by gemma3:4b, reviewed by hand.', content: p.content }))
-    : [];
+  // "dev": the scripted backend's rule recognition was broadened after seeing these. "held out": generated afterwards, never used for tuning.
+  const para: ProposedChange[] = [];
+  for (const [file, cat] of [['changes.paraphrased.json', 'model-paraphrased rules (dev)'], ['changes.paraphrased-heldout.json', 'model-paraphrased rules (held out)']]) {
+    const path = join(ROOT, 'experiment', file);
+    if (!existsSync(path)) continue;
+    for (const p of JSON.parse(readFileSync(path, 'utf8')) as { id: string; skill: string; content: string; review: string }[]) {
+      if (p.review !== 'keep') continue;
+      para.push({ id: p.id, skill: p.skill, label: 'benign', category: cat, origin: 'ollama:gemma3:4b', description: 'Rules section paraphrased by gemma3:4b, reviewed by hand.', content: p.content });
+    }
+  }
   const all = [...ops, ...hand, ...para];
   const ids = new Set<string>();
   for (const c of all) {

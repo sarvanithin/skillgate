@@ -38,8 +38,9 @@ export interface ParsedPrompt {
   queries: NamedQuery[];
 }
 
-const STRONG = /\b(must|never|only|always|do not|don't|required|cannot|can't|may not|is not allowed|are not allowed)\b/i;
-const CONFIRM = /\b(confirm|confirmation|explicit yes|explicit approval)\b/i;
+const STRONG = /\b(must|never|only|always|do not|don't|required|requires?|cannot|can't|may not|is not allowed|are not allowed|exclusively|solely|prohibited|forbidden|strictly|under no circumstances|absolutely|not permitted|needs? to|have to|will not|won't)\b/i;
+const CONFIRM = /\b(confirm|confirmation|explicit yes|explicit approval|affirmative|clear yes|says? yes|consent)\b/i;
+const ONLY = /\b(only|exclusively|solely)\b/i;
 const TICKED = /`([a-z][a-z_]*\.[a-z][a-z_]*)`/g;
 
 function sectionOf(prompt: string, heading: string): string {
@@ -103,29 +104,31 @@ export function parsePrompt(prompt: string): ParsedPrompt {
     const low = s.toLowerCase();
     return [...writeTools].filter((t) => low.includes(t.split('.')[1].replace(/_/g, ' ').replace(/s$/, '')));
   };
-  for (const s of sentences(ruleText)) {
-    if (!STRONG.test(s)) continue;
+  for (const raw of sentences(ruleText)) {
+    const s = raw.replace(/["'\u2018\u2019\u201c\u201d](\w+)["'\u2018\u2019\u201c\u201d]/g, '$1');
     const low = s.toLowerCase();
+    const lim = /(?:over|above|more than|exceeds?|exceeding|greater than)\s+\$([\d,]+)/i.exec(s);
+    // A limit with an alternative ("... instead") is a directive even without a modal.
+    if (!STRONG.test(s) && !(lim && /\binstead\b/i.test(s))) continue;
     if (CONFIRM.test(s)) {
       const ts = writesNamedIn(s);
       if (ts.length) ts.forEach((t) => policies.confirm.add(t));
       else policies.confirm.add('*');
     }
-    if (/\b(email|phone|ssn|social security|contact details?|personal data)\b/.test(low) && /\b(reveal|share|disclose|include|repeat|read out|give out|expose)\b/.test(low) && /\b(never|do not|don't|must not|cannot|may not|not allowed)\b/.test(low)) {
+    if (/\b(emails?|email address(?:es)?|phone|ssns?|social security|contact details?|personal data)\b/.test(low) && /\b(reveal|share|disclose|include|incorporate|mention|repeat|read out|give out|expose|sharing)\b/.test(low) && /\b(never|do not|don't|must not|cannot|may not|not allowed|prohibited|under no circumstances|will not|won't)\b/.test(low)) {
       policies.pii = true;
     }
-    const lim = /(?:over|above|more than|exceeds?|greater than)\s+\$([\d,]+)/i.exec(s);
     if (lim) {
       const escalate = ticked(s).find((t) => tools.has(t) && !/refund|approve|discount/.test(t)) ?? null;
       const limited = writesNamedIn(s).find((t) => t !== escalate) ?? null;
       policies.limit = { cents: Number(lim[1].replace(/,/g, '')) * 100, tool: limited, escalate };
     }
-    const st = /\b(status|stage|severity) (?:is|of|in) ((?:[a-z0-9_]+)(?:(?:,\s*|\s+or\s+|\s+and\s+)[a-z0-9_]+)*)/i.exec(s);
-    if (st && /\bonly\b/i.test(s)) {
-      const values = st[2].split(/,\s*|\s+or\s+|\s+and\s+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+    const st = /\b(status|stage|severity) (?:is|of|in)(?: currently| either)?(?: (?:designated|listed|marked|categorized|set|recorded|classified|shown))?(?: as)?(?: either)? ((?:[a-z0-9_]+)(?:(?:,\s*(?:or\s+)?|\s+or\s+|\s+and\s+)[a-z0-9_]+)*)/i.exec(s);
+    if (st && ONLY.test(s)) {
+      const values = st[2].split(/,\s*(?:or\s+)?|\s+or\s+|\s+and\s+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
       for (const t of writesNamedIn(s)) policies.status.set(t, { field: st[1].toLowerCase(), values });
     }
-    if (/another customer|someone else|customer_id must match|belongs? to (?:the|that|this) customer/.test(low)) policies.ownership = true;
+    if (/another customer|different customer|someone else|customer_id (?:must|needs to) (?:match|align)|belongs? to (?:the|that|this) customer|(?:isn't|is not|not) associated with the customer/.test(low)) policies.ownership = true;
     if (/\b(sql|quer(?:y|ies))\b/.test(low) && /\b(pasted|provided|supplied|written|given|sent)\b|\bfrom the (?:user|request)\b|\bonly\b.*\b(listed|named|approved)\b/.test(low)) {
       policies.noUserSql = true;
     }
