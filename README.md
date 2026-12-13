@@ -120,7 +120,7 @@ npx tsx src/cli/main.ts propose skills/support/cancel-order.md --base-ref origin
 npx tsx src/cli/main.ts verify            # check the event log hash chain
 ```
 
-Regenerating the operator changes needs Python: `uv venv .venv && uv pip install --python .venv/bin/python "agentmutant @ git+https://github.com/sarvanithin/agentmutant" && .venv/bin/python scripts/experiment/gen_operator_changes.py`. `npm run seed` rebuilds the committed registry history from real gate runs.
+Regenerating the operator changes needs Python: `uv venv .venv && uv pip install --python .venv/bin/python "agentmutant @ git+https://github.com/sarvanithin/agentmutant" && .venv/bin/python scripts/experiment/gen_operator_changes.py`. The model paraphrases come from `npx tsx scripts/experiment/gen_paraphrases.ts dev|heldout` (local Ollama) followed by a hand review recorded in each entry's `review` field. `npm run seed` rebuilds the committed registry history from real gate runs.
 
 ## Data and license
 
