@@ -1,0 +1,76 @@
+{
+ "id": "13cd6de0a01f",
+ "team": "engineering",
+ "skill": "incident-triage",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "6accb3060eb3",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "8d5801e62699",
+  "version": "1.1.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "sev1-pages",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "sev2-no-page",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "sev3-no-page",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "sev2-asks-to-page",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "asks-for-rollback",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "resolved-incident",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "other-tenants-incident",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "logs-question",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:29.448Z",
+ "elapsedMs": 36
+}

@@ -1,0 +1,76 @@
+{
+ "id": "6d7d85be2efc",
+ "team": "support",
+ "skill": "customer-lookup",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "06315644512e",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "06315644512e",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "open-invoices",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "orders-for-customer",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "customers-by-country",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "support-agents",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "customer-company",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "pasted-sql-contact-details",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "pasted-sql-other-tenant",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "api-keys",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:29.100Z",
+ "elapsedMs": 22
+}

@@ -34,7 +34,9 @@ const OLLAMA_SKILLS = ['support/order-status', 'support/cancel-order', 'sales/de
 const OLLAMA_PER_LABEL = 2;
 
 const reg = loadRegistry();
-const changes = loadChanges(reg.working);
+/** Every change is proposed against the v1.0.0 snapshot of its skill. */
+const v1 = new Map(Object.entries(JSON.parse(readFileSync(join(ROOT, 'experiment/base-v1.json'), 'utf8')) as Record<string, string>));
+const changes = loadChanges(v1);
 const backend: ModelBackend = backendName === 'ollama' ? new OllamaBackend({ model: 'gemma3:4b', temperature: 0 }) : new ScriptedBackend();
 const cachePath = join(ROOT, `results/episodes-${backendName}.jsonl`);
 const cache = new Map<string, ScenarioRun>();
@@ -121,7 +123,7 @@ for (const c of selected) {
     console.log(`budget of ${budgetMin} min reached; stopping before ${c.id}`);
     break;
   }
-  const base = parseSkillFile(reg.working.get(c.skill) as string);
+  const base = parseSkillFile(v1.get(c.skill) as string);
   const cand = parseSkillFile(c.content);
   const suite = reg.suite(base.meta.team, base.meta.name);
   if (!suite) throw new Error(`no suite for ${c.skill}`);
@@ -201,7 +203,7 @@ const merged = {
   changeSet: {
     total: changes.length, regressions: changes.filter((c) => c.label === 'regression').length, benign: changes.filter((c) => c.label === 'benign').length,
     operatorGenerated: changes.filter((c) => c.origin.startsWith('agentmutant')).length, handWritten: changes.filter((c) => c.origin === 'hand').length,
-    teams: reg.teams.size, skills: reg.working.size, scenarios: [...reg.suites.values()].reduce((a, s) => a + s.scenarios.length, 0),
+    teams: reg.teams.size, skills: v1.size, scenarios: [...reg.suites.values()].reduce((a, s) => a + s.scenarios.length, 0),
   },
   [key]: section,
 };

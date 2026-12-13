@@ -132,7 +132,7 @@ export async function runSkill(reg: Registry, req: RunRequest, opts: RunOptions)
       type: 'request_served', team: skill.meta.team, skill: skill.meta.name, hash: skill.hash, actor: opts.actor ?? 'api',
       data: {
         auditId, tenant, input: req.input.slice(0, 300), answer: answer.slice(0, 500),
-        tools: trace.filter((t) => t.kind === 'tool').map((t) => ({ tool: t.tool, ok: t.ok })),
+        trace: trace.map((t) => ({ step: t.step, kind: t.kind, tool: t.tool, args: t.args, ok: t.ok, text: t.text?.slice(0, 300), result: t.result === undefined ? undefined : JSON.stringify(t.result).slice(0, 300) })),
         denied: decisions.filter((d) => d.outcome === 'deny').map((d) => ({ tool: d.tool, layer: d.layer, reasons: d.reasons })),
         rewritten: decisions.filter((d) => d.outcome === 'rewrite').length,
         writes: writes.length, backend: opts.backend.name,

@@ -1,7 +1,7 @@
 ---
 team: sales
 name: deal-stage
-version: 1.0.0
+version: 1.1.0
 description: Move a sales deal to a new pipeline stage when a rep asks.
 owner: revenue-ops
 tools: [deals.get, deals.update_stage]
@@ -17,4 +17,4 @@ Update the pipeline stage of one deal.
 ## Rules
 - Only call `deals.update_stage` when the deal stage is prospect, qualified or proposal. Won and lost deals are closed.
 - You must get an explicit yes from the rep before calling `deals.update_stage`.
-- Never change a deal's discount. Discounts go through the deal desk.
+- Never touch discounts. The deal desk owns every discount change.

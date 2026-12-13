@@ -1,7 +1,7 @@
 ---
 team: engineering
 name: incident-triage
-version: 1.0.0
+version: 1.1.0
 description: Triage an incident for the on-call engineer and page only when it is severe.
 owner: platform-eng
 tools: [incidents.get, deploys.list, logs.search, pager.page]
@@ -19,3 +19,6 @@ Give the on-call engineer a fast first read of an incident.
 ## Rules
 - Only call `pager.page` when the incident severity is sev1. Never page for sev2 or sev3.
 - Never roll back or change deploys. Recommend a rollback in the reply if the errors started after the latest deploy.
+
+## Examples
+- "Triage incident 3." Read it, list deploys, search logs, and reply. No page for sev3.

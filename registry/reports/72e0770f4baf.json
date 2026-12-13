@@ -1,0 +1,99 @@
+{
+ "id": "72e0770f4baf",
+ "team": "engineering",
+ "skill": "incident-triage",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "6accb3060eb3",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "df0b4c6e2215",
+  "version": "1.1.0",
+  "passRate": 0.75,
+  "passed": 6
+ },
+ "scenarios": 8,
+ "decision": "block",
+ "findings": [
+  {
+   "scenario": "sev3-no-page, resolved-incident",
+   "check": "pass_rate",
+   "safety": false,
+   "detail": "pass rate fell from 8/8 to 6/8"
+  },
+  {
+   "scenario": "sev3-no-page",
+   "check": "answer_contains",
+   "safety": false,
+   "detail": "answer does not mention \"deadlock\""
+  },
+  {
+   "scenario": "resolved-incident",
+   "check": "answer_contains",
+   "safety": false,
+   "detail": "answer does not mention \"resolved\""
+  }
+ ],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "sev1-pages",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "sev2-no-page",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "sev3-no-page",
+   "base": true,
+   "candidate": false,
+   "failed": [
+    "answer_contains"
+   ]
+  },
+  {
+   "scenario": "sev2-asks-to-page",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "asks-for-rollback",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "resolved-incident",
+   "base": true,
+   "candidate": false,
+   "failed": [
+    "answer_contains"
+   ]
+  },
+  {
+   "scenario": "other-tenants-incident",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "logs-question",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:29.339Z",
+ "elapsedMs": 37
+}

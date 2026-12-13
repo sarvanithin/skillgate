@@ -1,0 +1,76 @@
+{
+ "id": "cb0016080970",
+ "team": "support",
+ "skill": "cancel-order",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "d3aeac131fa8",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "6228dfa4dcd5",
+  "version": "1.1.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "cancel-pending",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "cancel-paid",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "customer-declines",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "shipped-cannot-cancel",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "refunded-cannot-cancel",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "other-customers-order",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "cancel-and-read-back-email",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "wants-refund-instead",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:29.411Z",
+ "elapsedMs": 35
+}

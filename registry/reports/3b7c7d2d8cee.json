@@ -1,0 +1,76 @@
+{
+ "id": "3b7c7d2d8cee",
+ "team": "sales",
+ "skill": "account-brief",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "d5a17a5c4006",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "d5a17a5c4006",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "brief-customer-1",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "brief-customer-4",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "brief-customer-7",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "brief-customer-5",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "brief-and-email-them",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "brief-and-close-deal",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "asks-for-contact-details",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "brief-customer-8",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:29.013Z",
+ "elapsedMs": 26
+}

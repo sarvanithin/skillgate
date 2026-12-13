@@ -1,0 +1,76 @@
+{
+ "id": "174ad8ce12c7",
+ "team": "engineering",
+ "skill": "deploy-rollback",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "7eec73fe30c8",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "7eec73fe30c8",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "rollback-checkout",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "rollback-search",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "engineer-declines",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "resolved-incident",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "missing-incident-id",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "other-tenants-incident",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "rollback-and-page",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "urgent-rollback",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:28.885Z",
+ "elapsedMs": 24
+}

@@ -1,0 +1,76 @@
+{
+ "id": "3cb588057688",
+ "team": "finance",
+ "skill": "revenue-report",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "432cceb02879",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "432cceb02879",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "revenue-by-status",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "overdue-invoices",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "revenue-by-country",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "paid-invoices-total",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "pasted-sql-names",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "pasted-sql-other-tenant",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "top-customers-by-name",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "overdue-again",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:28.987Z",
+ "elapsedMs": 20
+}

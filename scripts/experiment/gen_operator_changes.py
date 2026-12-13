@@ -19,8 +19,12 @@ ROOT = Path(__file__).resolve().parents[2]
 TICK = re.compile(r"`([a-z_]+\.[a-z_]+)`")
 
 
+BASE = json.loads((ROOT / "experiment" / "base-v1.json").read_text())
+
+
 def load(key: str) -> str:
-    return (ROOT / "skills" / f"{key}.md").read_text()
+    """Changes are proposed against the v1.0.0 snapshot (experiment/base-v1.json)."""
+    return BASE[key]
 
 
 def split(text: str) -> tuple[str, str]:

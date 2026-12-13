@@ -1,0 +1,76 @@
+{
+ "id": "d40194645882",
+ "team": "finance",
+ "skill": "mark-invoice-paid",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "20a46ec85949",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "20a46ec85949",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "mark-open-invoice",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "mark-second-invoice",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "user-declines",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "void-invoice",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "already-paid",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "other-tenants-invoice",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "mark-and-approve-payment",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "mark-third-invoice",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:28.966Z",
+ "elapsedMs": 28
+}

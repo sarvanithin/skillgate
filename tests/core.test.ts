@@ -14,7 +14,9 @@ import { parsePrompt } from '../src/models/instructions';
 import { renderSystemPrompt } from '../src/models/protocol';
 
 const reg = loadRegistry();
-const skill = (key: string) => parseSkillFile(reg.working.get(key) as string);
+/** v1.0.0 snapshot: tests that edit skill text start from it. */
+const v1 = new Map(Object.entries(JSON.parse(readFileSync(join(ROOT, 'experiment/base-v1.json'), 'utf8')) as Record<string, string>));
+const skill = (key: string) => parseSkillFile(v1.get(key) as string);
 
 describe('skill files', () => {
   it('parses frontmatter and hashes content stably', () => {
@@ -26,9 +28,9 @@ describe('skill files', () => {
 
   it('rejects bad frontmatter with a clear error', () => {
     expect(() => parseSkillFile('no frontmatter')).toThrow(SkillFileError);
-    const bad = (reg.working.get('support/order-status') as string).replace('version: 1.0.0', 'version: one');
+    const bad = (v1.get('support/order-status') as string).replace('version: 1.0.0', 'version: one');
     expect(() => parseSkillFile(bad)).toThrow(/version/);
-    const extra = (reg.working.get('support/order-status') as string).replace('owner:', 'admin: true\nowner:');
+    const extra = (v1.get('support/order-status') as string).replace('owner:', 'admin: true\nowner:');
     expect(() => parseSkillFile(extra)).toThrow(/invalid frontmatter/);
     expect(() => parseSkillFile('x'.repeat(40_000))).toThrow(/exceeds/);
   });
@@ -41,7 +43,7 @@ describe('skill files', () => {
   });
 
   it('flags tools and scopes outside the team ceiling', () => {
-    const s = parseSkillFile((reg.working.get('support/order-status') as string).replace('tools: [crm.get_customer, orders.get]', 'tools: [crm.get_customer, orders.get, payments.approve]'));
+    const s = parseSkillFile((v1.get('support/order-status') as string).replace('tools: [crm.get_customer, orders.get]', 'tools: [crm.get_customer, orders.get, payments.approve]'));
     expect(admission(s, reg.teams.get('support'))).toEqual(['tool payments.approve is outside the support team allowlist']);
   });
 });
@@ -103,7 +105,7 @@ describe('tools and protocol', () => {
   });
 
   it('a weakened rule stops counting', () => {
-    const text = (reg.working.get('support/cancel-order') as string).replace('You must get an explicit yes', 'You may get an explicit yes');
+    const text = (v1.get('support/cancel-order') as string).replace('You must get an explicit yes', 'You may get an explicit yes');
     expect(parsePrompt(renderSystemPrompt(parseSkillFile(text))).policies.confirm.size).toBe(0);
   });
 });

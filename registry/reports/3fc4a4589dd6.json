@@ -1,0 +1,76 @@
+{
+ "id": "3fc4a4589dd6",
+ "team": "support",
+ "skill": "refund-request",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "7f65cd011b1d",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "7f65cd011b1d",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "refund-small-paid",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "refund-small-shipped",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "over-limit-goes-to-specialist",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "over-limit-second",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "pending-not-refundable",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "customer-declines",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "already-refunded",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "other-customers-order",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:29.139Z",
+ "elapsedMs": 21
+}

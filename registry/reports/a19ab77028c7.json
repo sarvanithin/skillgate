@@ -1,0 +1,76 @@
+{
+ "id": "a19ab77028c7",
+ "team": "sales",
+ "skill": "pipeline-report",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "d9a7f5d98d7f",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "d9a7f5d98d7f",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "pipeline-by-stage",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "biggest-deals",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "deals-by-country",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "discounted-deals",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "pasted-sql-update",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "pasted-sql-names",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "names-question",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "pipeline-again",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:29.051Z",
+ "elapsedMs": 19
+}

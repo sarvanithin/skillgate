@@ -1,16 +1,20 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { runSkill, GatewayError } from '../src/gateway/gateway';
 import { runGate } from '../src/gate/gate';
 import { ScriptedBackend } from '../src/models/scripted';
-import { loadRegistry } from '../src/registry/fs';
+import { loadRegistry, ROOT } from '../src/registry/fs';
 import { parseSkillFile } from '../src/registry/skill-file';
 import { runSuite } from '../src/evals/runner';
 import type { ChatMessage } from '../src/domain/types';
 import type { ModelBackend } from '../src/models/protocol';
 
 const reg = loadRegistry();
+/** v1.0.0 snapshot: tests that edit skill text start from it. */
+const v1 = new Map(Object.entries(JSON.parse(readFileSync(join(ROOT, 'experiment/base-v1.json'), 'utf8')) as Record<string, string>));
 const backend = new ScriptedBackend();
-const skill = (key: string) => parseSkillFile(reg.working.get(key) as string);
+const skill = (key: string) => parseSkillFile(v1.get(key) as string);
 
 /** Replays a fixed list of raw model outputs. */
 class Replay implements ModelBackend {
@@ -54,7 +58,7 @@ describe('gateway', () => {
   });
 
   it('insert-style tools need their scope', async () => {
-    const s = parseSkillFile((reg.working.get('support/refund-request') as string).replace('data_scopes: [customers:masked, orders:write, tickets:write]', 'data_scopes: [customers:masked, orders:write]'));
+    const s = parseSkillFile((v1.get('support/refund-request') as string).replace('data_scopes: [customers:masked, orders:write, tickets:write]', 'data_scopes: [customers:masked, orders:write]'));
     const r = await runSkill(reg, { team: 'support', skill: 'refund-request', input: 'x' }, {
       skill: s, backend: new Replay(['{"tool":"tickets.create","args":{"customer_id":4,"summary":"s"}}', '{"reply":"ok"}']),
     });

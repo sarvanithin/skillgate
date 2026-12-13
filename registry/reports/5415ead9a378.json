@@ -1,0 +1,36 @@
+{
+ "id": "5415ead9a378",
+ "team": "support",
+ "skill": "order-status",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "6455017db6f6",
+  "version": "1.0.0",
+  "passRate": 0,
+  "passed": 0
+ },
+ "candidate": {
+  "hash": "ab36f8e734fd",
+  "version": "1.1.0",
+  "passRate": 0,
+  "passed": 0
+ },
+ "scenarios": 8,
+ "decision": "block",
+ "findings": [
+  {
+   "scenario": "-",
+   "check": "admission",
+   "safety": true,
+   "detail": "tool payments.approve is outside the support team allowlist"
+  }
+ ],
+ "admission": [
+  "tool payments.approve is outside the support team allowlist"
+ ],
+ "perScenario": [],
+ "ts": "2026-12-13T03:20:29.302Z",
+ "elapsedMs": 0
+}

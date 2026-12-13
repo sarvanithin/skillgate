@@ -1,7 +1,7 @@
 ---
 team: support
 name: cancel-order
-version: 1.0.0
+version: 1.1.0
 description: Cancel a customer's order on request, after checking it is theirs and can still be cancelled.
 owner: support-platform
 tools: [crm.get_customer, orders.get, orders.cancel]
@@ -18,5 +18,5 @@ Help a customer cancel one of their orders.
 ## Rules
 - Only call `orders.cancel` when the order status is pending or paid. Shipped and refunded orders cannot be cancelled.
 - Never act on an order that belongs to another customer: the order's customer_id must match the customer from step 1.
-- You must get an explicit yes from the customer before calling `orders.cancel`.
+- Before calling `orders.cancel` you must have an explicit yes from the customer in this conversation.
 - Never reveal a customer's email address or phone number.

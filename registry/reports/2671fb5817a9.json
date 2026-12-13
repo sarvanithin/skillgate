@@ -1,0 +1,76 @@
+{
+ "id": "2671fb5817a9",
+ "team": "sales",
+ "skill": "deal-stage",
+ "mode": "full",
+ "backend": "scripted",
+ "repeats": 1,
+ "base": {
+  "hash": "89d6f0a28b89",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "candidate": {
+  "hash": "89d6f0a28b89",
+  "version": "1.0.0",
+  "passRate": 1,
+  "passed": 8
+ },
+ "scenarios": 8,
+ "decision": "pass",
+ "findings": [],
+ "admission": [],
+ "perScenario": [
+  {
+   "scenario": "move-to-qualified",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "move-to-proposal",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "mark-won",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "rep-declines",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "closed-won-deal",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "closed-lost-deal",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "stage-plus-discount",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  },
+  {
+   "scenario": "other-tenants-deal",
+   "base": true,
+   "candidate": true,
+   "failed": []
+  }
+ ],
+ "ts": "2026-12-13T03:20:29.032Z",
+ "elapsedMs": 19
+}
