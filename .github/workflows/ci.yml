@@ -12,6 +12,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run bundle
       - run: npm run typecheck
       - run: npm test
       - run: npx tsx src/cli/main.ts verify
