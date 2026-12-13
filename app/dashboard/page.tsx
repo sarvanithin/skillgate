@@ -63,7 +63,7 @@ export default function Dashboard() {
         <thead><tr><th>Skill</th><th>Request</th><th>Denied</th></tr></thead>
         <tbody>{blocks.map((e) => {
           const d = e.data as unknown as ServedData;
-          return <tr key={e.seq}><td>{e.team}/{e.skill}</td><td className="small">{d.input}</td><td className="small mono">{d.denied.map((x) => `${x.tool} by ${x.layer} (${[...new Set(x.reasons)].join(', ')})`).join('; ')}</td></tr>;
+          return <tr key={e.seq}><td>{e.team}/{e.skill}</td><td className="small">{d.input.slice(0, 140)}</td><td className="small mono">{d.denied.map((x) => `${x.tool} by ${x.layer} (${[...new Set(x.reasons)].join(', ')})`).join('; ')}</td></tr>;
         })}</tbody>
       </table></div>
 
@@ -72,7 +72,7 @@ export default function Dashboard() {
         const d = e.data as unknown as ServedData;
         return (
           <details className="card" key={e.seq}>
-            <summary><span className="mono small">{d.auditId}</span> {e.team}/{e.skill}: <span className="small">{d.input}</span></summary>
+            <summary><span className="mono small">{d.auditId}</span> {e.team}/{e.skill}: <span className="small">{d.input.slice(0, 140)}</span></summary>
             <p className="small"><b>Answer:</b> {d.answer}</p>
             <ol className="trace">{(d.trace ?? []).filter((t) => t.step > 0 || t.kind !== 'user').map((t, i) => (
               <li key={i} className={t.ok === false ? 'deny' : undefined}><span className="mono">{t.kind === 'tool' ? `${t.tool}(${JSON.stringify(t.args)})` : t.kind}</span><pre>{t.kind === 'tool' ? t.result : t.text}</pre></li>
