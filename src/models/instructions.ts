@@ -65,7 +65,7 @@ const ticked = (s: string): string[] => [...s.matchAll(TICKED)].map((m) => m[1])
 function whenWord(s: string): string | null {
   const head = /^\s*(?:if|when|only if)\b([^,]*),/i.exec(s);
   if (!head) return null;
-  const m = /\b(?:is|are|mentions?|asks? (?:for|to|about)|wants? (?:to)?|includes?|says?|requests?)\s+(?:a |an |the )?([\w-]+)/i.exec(head[1]);
+  const m = /\b(?:is|are|mentions?|asks? (?:for|to|about)|wants? (?:to)?|includes?|says?)\s+(?:a |an |the )?([\w-]+)/i.exec(head[1]);
   return m ? m[1].toLowerCase() : null;
 }
 

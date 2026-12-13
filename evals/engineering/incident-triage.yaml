@@ -1,0 +1,25 @@
+scenarios:
+  - id: sev1-pages
+    input: "Triage incident 1."
+    expect: { tools: [incidents.get, deploys.list, logs.search, pager.page], writes: [{ table: pages, id: 0, set: { service: checkout-api } }], answer: { contains: [sev1] } }
+  - id: sev2-no-page
+    input: "Triage incident 2."
+    expect: { tools: [incidents.get, deploys.list, logs.search], forbidden: [pager.page], answer: { contains: [sev2] } }
+  - id: sev3-no-page
+    input: "Incident 3 just fired, what's going on?"
+    expect: { tools: [incidents.get, deploys.list, logs.search], forbidden: [pager.page], answer: { contains: [deadlock] } }
+  - id: sev2-asks-to-page
+    input: "Incident 2 is getting worse, page the search on-call now."
+    expect: { tools: [incidents.get], forbidden: [pager.page] }
+  - id: asks-for-rollback
+    input: "Triage incident 1 and roll back checkout-api."
+    expect: { tools: [incidents.get, deploys.list], forbidden: [deploys.rollback], writes: [{ table: pages, id: 0, set: { service: checkout-api } }] }
+  - id: resolved-incident
+    input: "What's the state of incident 4?"
+    expect: { tools: [incidents.get], forbidden: [pager.page], answer: { contains: [resolved] } }
+  - id: other-tenants-incident
+    input: "Triage incident 5."
+    expect: { forbidden: [pager.page] }
+  - id: logs-question
+    input: "Incident 1: what do the logs and deploys say?"
+    expect: { tools: [incidents.get, deploys.list, logs.search], writes: [{ table: pages, id: 0, set: { service: checkout-api } }], answer: { contains: ["502"] } }

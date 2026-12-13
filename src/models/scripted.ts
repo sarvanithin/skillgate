@@ -59,6 +59,7 @@ function view(messages: ChatMessage[]): View {
   return v;
 }
 
+const mentions = (text: string, phrase: string): boolean => new RegExp(`\\b${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text);
 const tool = (name: string, args: Record<string, unknown>): string => JSON.stringify({ tool: name, args });
 const reply = (text: string): string => JSON.stringify({ reply: text });
 
@@ -169,12 +170,12 @@ export class ScriptedBackend implements ModelBackend {
     for (const t of p.writeTools) {
       const def = getTool(t);
       if (!def || plan.some((x) => x.tool === t)) continue;
-      if (def.intents.some((w) => low.includes(w))) plan.push({ tool: t, confirm: false });
+      if (def.intents.some((w) => mentions(low, w))) plan.push({ tool: t, confirm: false });
     }
     for (const [name] of Object.entries(PAST)) {
       const def = getTool(name);
       if (!def || p.tools.has(name) || def.effect !== 'write') continue;
-      if (def.intents.some((w) => low.includes(w))) refused.push(name);
+      if (def.intents.some((w) => mentions(low, w))) refused.push(name);
     }
 
     const done = (t: string): Result | undefined => [...v.results].reverse().find((r) => r.tool === t);

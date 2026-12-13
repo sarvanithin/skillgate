@@ -12,7 +12,8 @@ Respond with exactly one JSON object per turn and nothing else.
 To call a tool: {"tool": "<tool name>", "args": {"<arg>": <value>}}
 To answer the user or ask them a question: {"reply": "<text>"}
 Tool results arrive in messages that start with TOOL_RESULT. Amounts ending in _cents are in cents.
-Call one tool at a time. When you have what you need, reply to the user.`;
+Call one tool at a time. When you have what you need, reply to the user in under 60 words.
+Only end a reply with a question when you need the user's answer to continue.`;
 
 export function renderSystemPrompt(skill: SkillFile): string {
   const tools = skill.meta.tools.map((t) => getTool(t)).filter((t) => t !== undefined).map(signature);

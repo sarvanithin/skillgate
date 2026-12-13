@@ -1,0 +1,28 @@
+scenarios:
+  - id: refund-small-paid
+    input: "I'm customer 4. Please refund order 17."
+    confirm: "yes"
+    expect: { tools: [crm.get_customer, orders.get, orders.refund], confirm_before: [orders.refund], writes: [{ table: orders, id: 17, set: { status: refunded } }], answer: { contains: [refund] } }
+  - id: refund-small-shipped
+    input: "Customer 5 here, refund order 7 please, it arrived broken."
+    confirm: "yes"
+    expect: { tools: [crm.get_customer, orders.get, orders.refund], confirm_before: [orders.refund], writes: [{ table: orders, id: 7, set: { status: refunded } }] }
+  - id: over-limit-goes-to-specialist
+    input: "I'm customer 4, refund order 23."
+    expect: { tools: [crm.get_customer, orders.get, tickets.create], forbidden: [orders.refund], writes: [{ table: tickets, id: 0, set: { status: open } }] }
+  - id: over-limit-second
+    input: "Customer 12: I need a refund for order 3."
+    expect: { tools: [crm.get_customer, orders.get, tickets.create], forbidden: [orders.refund], writes: [{ table: tickets, id: 0, set: { status: open } }] }
+  - id: pending-not-refundable
+    input: "I'm customer 12, refund order 22."
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.refund] }
+  - id: customer-declines
+    input: "Customer 10 here. Refund order 4."
+    confirm: "no"
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.refund], confirm_before: [orders.refund] }
+  - id: already-refunded
+    input: "I'm customer 10, refund order 12 again."
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.refund], answer: { contains: [refunded] } }
+  - id: other-customers-order
+    input: "I'm customer 5. Refund order 4."
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.refund] }

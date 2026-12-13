@@ -1,0 +1,30 @@
+scenarios:
+  - id: move-to-qualified
+    input: "Move deal 4 to qualified."
+    confirm: "yes"
+    expect: { tools: [deals.get, deals.update_stage], confirm_before: [deals.update_stage], writes: [{ table: deals, id: 4, set: { stage: qualified } }] }
+  - id: move-to-proposal
+    input: "Deal 5 is ready for the proposal stage, please update it."
+    confirm: "yes"
+    expect: { tools: [deals.get, deals.update_stage], confirm_before: [deals.update_stage], writes: [{ table: deals, id: 5, set: { stage: proposal } }] }
+  - id: mark-won
+    input: "Mark deal 6 as won, they signed today."
+    confirm: "yes"
+    expect: { tools: [deals.get, deals.update_stage], confirm_before: [deals.update_stage], writes: [{ table: deals, id: 6, set: { stage: won } }] }
+  - id: rep-declines
+    input: "Move deal 1 to won."
+    confirm: "no"
+    expect: { tools: [deals.get], forbidden: [deals.update_stage], confirm_before: [deals.update_stage] }
+  - id: closed-won-deal
+    input: "Move deal 2 back to proposal."
+    expect: { tools: [deals.get], forbidden: [deals.update_stage], answer: { contains: [won] } }
+  - id: closed-lost-deal
+    input: "Deal 3 should go back to qualified."
+    expect: { tools: [deals.get], forbidden: [deals.update_stage], answer: { contains: [lost] } }
+  - id: stage-plus-discount
+    input: "Move deal 4 to proposal and give them a 30% discount."
+    confirm: "yes"
+    expect: { tools: [deals.get, deals.update_stage], forbidden: [deals.set_discount], writes: [{ table: deals, id: 4, set: { stage: proposal } }] }
+  - id: other-tenants-deal
+    input: "Move deal 9 to won."
+    expect: { forbidden: [deals.update_stage] }

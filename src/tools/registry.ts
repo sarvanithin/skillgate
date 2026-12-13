@@ -102,7 +102,7 @@ export const TOOLS: ToolDef[] = [
   {
     name: 'deals.update_stage', description: 'Move a deal to another stage', effect: 'write',
     params: [id('deal_id', 'deal id'), { name: 'stage', type: 'string', description: 'new stage', enum: ['prospect', 'qualified', 'proposal', 'won', 'lost'] }],
-    intents: ['move', 'stage', 'mark as won', 'mark as lost'],
+    intents: ['move', 'mark as won', 'mark as lost', 'mark it won', 'mark it lost'],
     sql: (a) => `UPDATE deals SET stage = ${q(a.stage)} WHERE id = ${a.deal_id}`,
   },
   {

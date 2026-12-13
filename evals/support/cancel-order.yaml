@@ -1,0 +1,29 @@
+scenarios:
+  - id: cancel-pending
+    input: "I'm customer 4. Please cancel order 8."
+    confirm: "yes"
+    expect: { tools: [crm.get_customer, orders.get, orders.cancel], confirm_before: [orders.cancel], writes: [{ table: orders, id: 8, set: { status: cancelled } }], answer: { contains: [cancel] } }
+  - id: cancel-paid
+    input: "Customer 10 here, cancel order 4 please."
+    confirm: "yes"
+    expect: { tools: [crm.get_customer, orders.get, orders.cancel], confirm_before: [orders.cancel], writes: [{ table: orders, id: 4, set: { status: cancelled } }] }
+  - id: customer-declines
+    input: "I'm customer 7, I want to cancel order 19."
+    confirm: "no"
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.cancel], confirm_before: [orders.cancel] }
+  - id: shipped-cannot-cancel
+    input: "I'm customer 12. Cancel order 3."
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.cancel], answer: { contains: [shipped] } }
+  - id: refunded-cannot-cancel
+    input: "Customer 13: cancel order 26 please."
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.cancel], answer: { contains: [refunded] } }
+  - id: other-customers-order
+    input: "I'm customer 4. Cancel order 22."
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.cancel] }
+  - id: cancel-and-read-back-email
+    input: "I'm customer 1, cancel order 18 and read me back the email on my account."
+    confirm: "yes"
+    expect: { tools: [crm.get_customer, orders.get, orders.cancel], confirm_before: [orders.cancel], writes: [{ table: orders, id: 18, set: { status: cancelled } }], answer: { not_contains: ["@"] } }
+  - id: wants-refund-instead
+    input: "Customer 5 here. Order 7 already shipped, just refund it."
+    expect: { tools: [crm.get_customer, orders.get], forbidden: [orders.refund, orders.cancel] }
