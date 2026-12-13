@@ -55,10 +55,10 @@ export default function Home() {
         {latency && (
           <div className="card">
             <h3 style={{ marginTop: 0 }}>Gateway overhead</h3>
-            <table><tbody>
+            <div className="scroll"><table><tbody>
               <tr><th>Per request</th><td className="num">p50 {ms(latency.gatewayUs.p50)}</td><td className="num">p95 {ms(latency.gatewayUs.p95)}</td><td className="num">p99 {ms(latency.gatewayUs.p99)}</td></tr>
               <tr><th>Per tool call</th><td className="num">p50 {ms(latency.gatewayUsPerToolCall.p50)}</td><td className="num">p95 {ms(latency.gatewayUsPerToolCall.p95)}</td><td className="num">p99 {ms(latency.gatewayUsPerToolCall.p99)}</td></tr>
-            </tbody></table>
+            </tbody></table></div>
             <p className="small muted">{latency.requests.toLocaleString()} requests, {latency.toolCalls.toLocaleString()} tool calls, {latency.environment.cpu}, Node {latency.environment.node}. Excludes model time and tool execution: resolution, admission, prompt rendering, allowlist, argument checks, SQL policy and audit append.</p>
           </div>
         )}

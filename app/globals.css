@@ -68,3 +68,18 @@ button:disabled { opacity: 0.5; cursor: default; }
 .diff .del { background: #f6e1dc; text-decoration: line-through; text-decoration-color: rgba(168, 64, 43, 0.4); }
 footer { border-top: 1px solid var(--line); margin-top: 72px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
 .flow { font-family: var(--mono); font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px; overflow-x: auto; white-space: pre; }
+/* Mobile: keep every block inside the viewport. */
+main, .card, .grid2 > *, .kpi { min-width: 0; }
+.flow, pre { max-width: 100%; }
+td { overflow-wrap: anywhere; }
+th, .pill { white-space: nowrap; }
+@media (max-width: 560px) {
+  header.top .wrap { gap: 10px; }
+  header.top nav { gap: 10px; font-size: 13px; }
+  header.top nav a.hide-sm { display: none; }
+  h1 { margin-top: 32px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi b { font-size: 24px; }
+  .bar { grid-template-columns: 84px 1fr 72px; font-size: 13px; }
+  .card { padding: 12px; }
+}

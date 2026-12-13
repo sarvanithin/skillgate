@@ -15,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <Link className="brand" href="/">skillgate</Link>
             <nav>
-              <Link href="/#results">Results</Link>
+              <Link className="hide-sm" href="/#results">Results</Link>
               <Link href="/#demo">Demo</Link>
               <Link href="/dashboard">Dashboard</Link>
               <a href="https://github.com/sarvanithin/skillgate">GitHub</a>
