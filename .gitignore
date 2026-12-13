@@ -1,0 +1,12 @@
+node_modules/
+.next/
+data/raw/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.env*
+.venv/
+__pycache__/
+src/generated/
+.DS_Store
+coverage/

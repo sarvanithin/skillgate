@@ -1,0 +1,5 @@
+id: finance
+name: Finance
+owner: finance-systems
+tools: [invoices.get, invoices.mark_paid, payments.get, payments.approve, orders.get, crm.get_customer, sql.query]
+data_scopes: [tenants:read, invoices:read, invoices:write, payments:read, payments:write, orders:read, customers:firmographic, customers:masked, customers:read, users:masked]

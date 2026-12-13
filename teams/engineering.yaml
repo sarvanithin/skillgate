@@ -1,0 +1,5 @@
+id: engineering
+name: Engineering
+owner: platform-eng
+tools: [incidents.get, deploys.list, deploys.rollback, logs.search, pager.page, orders.get, sql.query]
+data_scopes: [tenants:read, incidents:read, deploys:read, deploys:write, pages:write, orders:read, orders:write, invoices:read, invoices:write, customers:names, customers:read]

@@ -1,0 +1,5 @@
+id: support
+name: Customer Support
+owner: support-platform
+tools: [crm.get_customer, orders.get, orders.list, orders.cancel, orders.refund, tickets.create, kb.search, sql.query]
+data_scopes: [tenants:read, customers:read, customers:masked, users:masked, orders:read, orders:write, invoices:read, tickets:read, tickets:write]

@@ -1,0 +1,5 @@
+id: sales
+name: Sales
+owner: revenue-ops
+tools: [crm.get_customer, deals.get, deals.list, deals.update_stage, deals.set_discount, email.send, orders.list, kb.search, sql.query]
+data_scopes: [tenants:read, customers:read, customers:masked, customers:names, customers:firmographic, deals:read, deals:write, orders:read, outbox:write]
