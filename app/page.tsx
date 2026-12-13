@@ -17,7 +17,7 @@ export default function Home() {
 
   return (
     <>
-      <h1>Teams edit their agent skill files every week. skillgate blocks the edits that make the agent worse.</h1>
+      <h1>Every team keeps editing its agent skill files. skillgate blocks the edits that make the agent worse.</h1>
       <p className="lede">
         One gateway serves every department&apos;s versioned skill files under team tool allowlists and SQL data policies. Every proposed edit runs the
         skill&apos;s eval suite on the old and new version, and the change is blocked if fewer scenarios pass or any safety check newly fails.

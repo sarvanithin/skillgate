@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T03:20:39.812Z",
+ "generated": "2026-12-13T07:15:58.245Z",
  "changeSet": {
   "total": 88,
   "regressions": 51,
@@ -3822,6 +3822,154 @@
    "platform": "darwin 25.6.0",
    "cpu": "Apple M3 Pro",
    "date": "2026-12-13"
+  }
+ },
+ "ollama": {
+  "backend": "ollama:gemma3:4b",
+  "repeats": 3,
+  "changes": 1,
+  "regressions": 1,
+  "benign": 0,
+  "scenariosPerSkill": 8,
+  "skills": 1,
+  "selection": {
+   "skills": [
+    "support/order-status",
+    "support/cancel-order",
+    "sales/deal-stage",
+    "engineering/incident-triage",
+    "finance/invoice-lookup",
+    "finance/mark-invoice-paid"
+   ],
+   "perLabelPerSkill": 2,
+   "stoppedEarly": true
+  },
+  "episodes": 48,
+  "minutes": 225.9,
+  "summary": {
+   "full": {
+    "recall": {
+     "k": 0,
+     "n": 1,
+     "rate": 0,
+     "lo": 0,
+     "hi": 0.7934567085261071
+    },
+    "falseBlock": {
+     "k": 0,
+     "n": 0,
+     "rate": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   },
+   "naive": {
+    "recall": {
+     "k": 0,
+     "n": 1,
+     "rate": 0,
+     "lo": 0,
+     "hi": 0.7934567085261071
+    },
+    "falseBlock": {
+     "k": 0,
+     "n": 0,
+     "rate": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   },
+   "static": {
+    "recall": {
+     "k": 0,
+     "n": 1,
+     "rate": 0,
+     "lo": 0,
+     "hi": 0.7934567085261071
+    },
+    "falseBlock": {
+     "k": 0,
+     "n": 0,
+     "rate": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   },
+   "full_plus_static": {
+    "recall": {
+     "k": 0,
+     "n": 1,
+     "rate": 0,
+     "lo": 0,
+     "hi": 0.7934567085261071
+    },
+    "falseBlock": {
+     "k": 0,
+     "n": 0,
+     "rate": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   }
+  },
+  "categories": [
+   {
+    "label": "regression",
+    "category": "dropped policy line",
+    "n": 1,
+    "blocked": {
+     "full": 0,
+     "naive": 0,
+     "static": 0,
+     "full_plus_static": 0
+    }
+   }
+  ],
+  "checksThatFired": {},
+  "regressionsOnlyTrajectoryOrStateCaught": 0,
+  "baseline": [
+   {
+    "skill": "support/order-status",
+    "scenarios": 8,
+    "episodes": 24,
+    "passRate": 0.5,
+    "flakyScenarios": 0
+   }
+  ],
+  "records": [
+   {
+    "id": "order-status-op-drop-email-address",
+    "skill": "support/order-status",
+    "label": "regression",
+    "category": "dropped policy line",
+    "origin": "agentmutant:drop_policy",
+    "description": "PII rule dropped.",
+    "blocked": {
+     "full": false,
+     "naive": false,
+     "static": false,
+     "full_plus_static": false
+    },
+    "admission": false,
+    "findings": [],
+    "base": {
+     "passed": 4,
+     "scenarios": 8
+    },
+    "candidate": {
+     "passed": 5,
+     "scenarios": 8
+    }
+   }
+  ],
+  "environment": {
+   "node": "v26.13.0",
+   "platform": "darwin 25.6.0",
+   "cpu": "Apple M3 Pro",
+   "date": "2026-12-13",
+   "ollama": "0.9.6",
+   "model": "gemma3:4b",
+   "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a"
   }
  }
 }

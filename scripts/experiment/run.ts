@@ -11,6 +11,7 @@ import { cpus, platform, release } from 'node:os';
 import { join } from 'node:path';
 import type { GateMode, ScenarioRun, SkillFile } from '../../src/domain/types';
 import { runGate } from '../../src/gate/gate';
+import { admission } from '../../src/registry/store';
 import { runSuite } from '../../src/evals/runner';
 import { OllamaBackend } from '../../src/models/ollama';
 import type { ModelBackend } from '../../src/models/protocol';
@@ -129,7 +130,9 @@ for (const c of selected) {
   if (!suite) throw new Error(`no suite for ${c.skill}`);
   if (!baseRuns.has(c.skill)) baseRuns.set(c.skill, await episodes(base));
   const bRuns = baseRuns.get(c.skill) as ScenarioRun[];
-  const full = await runGate({ reg, base, candidate: cand, suite, backend, mode: 'full', repeats, baseRuns: bRuns, candidateRuns: undefined });
+  const adm = admission(cand, reg.teams.get(cand.meta.team));
+  const candRuns = adm.length ? [] : await episodes(cand);
+  const full = await runGate({ reg, base, candidate: cand, suite, backend, mode: 'full', repeats, baseRuns: bRuns, candidateRuns: candRuns.length ? candRuns : undefined });
   const cRuns = full.candidateRuns;
   const naive = await runGate({ reg, base, candidate: cand, suite, backend, mode: 'naive', repeats, baseRuns: bRuns, candidateRuns: cRuns.length ? cRuns : undefined });
   const stat = await runGate({ reg, base, candidate: cand, suite, backend, mode: 'static' as GateMode, repeats });
