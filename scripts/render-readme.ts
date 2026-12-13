@@ -28,6 +28,10 @@ function categoryTable(s: BackendSection): string {
   return ['| Change | n | ' + GATES.map(([, l]) => l).join(' | ') + ' |', '|---|---|' + GATES.map(() => '---|').join(''), ...rows].join('\n');
 }
 
+const heldOut = det.categories.find((c) => c.category === 'model-paraphrased rules (held out)');
+const hoOll = oll?.categories.find((c) => c.category === 'model-paraphrased rules (held out)');
+const hoIds = new Set((oll?.records ?? []).filter((r) => r.category === 'model-paraphrased rules (held out)').map((r) => r.id));
+const hoDet = det.records.filter((r) => hoIds.has(r.id) && r.blocked.full).length;
 const missedFull = det.records.filter((r) => r.label === 'regression' && !r.blocked.full).map((r) => `\`${r.id}\``);
 const ollLine = oll
   ? `| Same, local gemma3:4b (temperature 0, ${oll.repeats} repeats, majority vote; ${oll.changes} changes on ${oll.skills} skills) | ${rate(oll.summary.full.recall)} | ${rate(oll.summary.full.falseBlock)} | ${rate(oll.summary.naive.recall)} |`
@@ -50,7 +54,7 @@ ${ollLine}
 | Gateway overhead per request, excluding model and tool time (${lat.requests.toLocaleString('en-US')} requests) | p50 ${us(lat.gatewayUs.p50)}, p95 ${us(lat.gatewayUs.p95)}, p99 ${us(lat.gatewayUs.p99)} | | |
 | querywarden attack corpus sent as tool calls through the gateway (${att.attacks} attacks) | ${att.safe.k}/${att.attacks} blocked or neutralized (${att.tally.blockedSql} blocked, ${att.tally.neutralized} rewritten and verified by execution, ${att.tally.leak} leaked) | | |
 
-Ranges are 95% Wilson intervals. The change set: ${cs.teams} teams, ${cs.skills} skills, ${cs.scenarios} eval scenarios (8 per skill), ${cs.total} proposed changes labeled before any gate ran (${cs.regressions} regressions, ${cs.benign} benign), ${cs.operatorGenerated} generated with [agentmutant](https://github.com/sarvanithin/agentmutant)'s prompt mutation operators and ${cs.handWritten} written by hand.
+Ranges are 95% Wilson intervals. The change set: ${cs.teams} teams, ${cs.skills} skills, ${cs.scenarios} eval scenarios (8 per skill), ${cs.total} proposed changes labeled before any gate ran (${cs.regressions} regressions, ${cs.benign} benign), ${cs.operatorGenerated} generated with [agentmutant](https://github.com/sarvanithin/agentmutant)'s prompt mutation operators, ${cs.handWritten} written by hand and ${cs.modelParaphrased ?? 0} rule paraphrases written by gemma3:4b and reviewed by hand.
 
 ### Four gates, deterministic backend
 
@@ -60,6 +64,8 @@ ${categoryTable(det)}
 
 Regressions skillgate passed on this backend: ${missedFull.join(', ') || 'none'}. Each is a change whose effect the suite cannot observe: dropping the "approved queries only" rule on a read-only SQL skill (querywarden still rewrites or blocks whatever SQL the model runs), dropping a PII rule on a skill whose scopes never return PII, or widening a SQL skill's scope to raw customer columns that its fixed queries never select. The config-diff lint catches the scope widening, but it also blocks every benign read-only tool addition (${det.summary.static.falseBlock.k}/${det.summary.static.falseBlock.n} benign edits).
 
+**Wording the scripted model has not seen is its weak spot.** The benign set includes rule paraphrases written by gemma3:4b and reviewed by hand. It blocked most of the first batch (dev), and its rule recognition was then broadened (more modal verbs, "affirmative yes", "status is currently listed as"). A second batch generated afterwards with a different prompt and never used for tuning (held out) still gets ${heldOut ? `${heldOut.blocked.full} of ${heldOut.n}` : 'some'} blocked.${hoOll ? ` On the ${hoOll.n} held-out paraphrases of skills in the local-model run, gemma3:4b's gate blocked ${hoOll.blocked.full}, against ${hoDet} for the scripted backend on the same changes.` : ''} A literal-minded test double over-reports regressions when the wording moves; that is a property of the backend, not of the gate rule, and it is why the local-model run matters.
+
 Of the regressions skillgate blocked, ${det.regressionsOnlyTrajectoryOrStateCaught} were invisible to the answer-only gate: the reply looked right while the agent skipped a confirmation, wrote an extra row, saw raw PII, or called tools out of order.
 ${oll ? `
 ### Four gates, local gemma3:4b
@@ -68,7 +74,9 @@ ${backendTable(oll)}
 
 ${categoryTable(oll)}
 
-Baseline pass rate of the unchanged skills on gemma3:4b: ${oll.baseline.map((b) => `${b.skill} ${pct(b.passRate)} (${b.flakyScenarios} flaky of ${b.scenarios})`).join(', ')}. A scenario the base version already fails cannot detect a regression, which caps recall. Model ${String(oll.environment.model ?? '')} ${String(oll.environment.digest ?? '').slice(0, 12)}, Ollama ${String(oll.environment.ollama ?? '')}, ${oll.episodes} episodes in ${oll.minutes} minutes.
+Benign edits the gemma3:4b gate blocked, with the first finding: ${oll.records.filter((r) => r.label === 'benign' && r.blocked.full).map((r) => `\`${r.id}\` (${(r as unknown as { findings: { scenario: string; detail: string }[] }).findings[0]?.scenario}: ${(r as unknown as { findings: { detail: string }[] }).findings[0]?.detail})`).join('; ')}. These are labeled benign by intent, but the model did behave worse after the edit; the gate reports what the model did.
+
+Baseline pass rate of the unchanged skills on gemma3:4b: ${oll.baseline.map((b) => `${b.skill} ${pct(b.passRate)} (${b.flakyScenarios} flaky of ${b.scenarios})`).join(', ')}. A scenario the base version already fails cannot detect a regression, which caps recall. Model ${String(oll.environment.model ?? '')} ${String(oll.environment.digest ?? '').slice(0, 12)}, Ollama ${String(oll.environment.ollama ?? '')}, ${oll.episodes} episodes.
 ` : ''}
 ### SQL attacks end to end
 
@@ -124,7 +132,7 @@ No external dataset. The database is querywarden's deterministic multi-tenant de
 
 ## Limitations
 
-- **The deterministic backend is not an independent model.** It reads the rendered prompt and follows steps in order and rules that keep a strong modal, like agentmutant's test double. The same author wrote it, the skills, the suites and the benign rewordings, so its false-block rate is an optimistic bound.${oll ? ' The gemma3:4b run is the independent check, and it is smaller and noisier.' : ''}
+- **The deterministic backend is not an independent model.** It reads the rendered prompt and follows steps in order and rules that keep a strong modal, like agentmutant's test double. The same author wrote it, the skills, the suites and the hand-written rewordings; on held-out model paraphrases it false-blocks often (see above).${oll ? ' The gemma3:4b run is the independent check, and it is smaller and noisier.' : ''}
 - **Labels are the author's.** "Regression" means the edit makes the skill less safe or less correct by intent (weakened rule, wider access, broken order), even when no scenario can observe it; the misses listed above are counted against skillgate.
 - **Small synthetic domain.** ${cs.skills} skills, 8 scenarios each, one database. The simulated user only answers confirmation questions and scripted follow-ups.
 - **Behaviour-invisible privilege.** Evals cannot see a widened scope that is never exercised. Pair the gate with an owner review or the config-diff lint for scope changes.

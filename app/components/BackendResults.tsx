@@ -9,7 +9,7 @@ export default function BackendResults({ s, title }: { s: BackendSection; title:
   return (
     <div className="card">
       <h3 style={{ marginTop: 0 }}>{title}</h3>
-      <p className="small muted">{s.changes} proposed changes ({s.regressions} regressions, {s.benign} benign) on {s.skills} skills, {s.repeats} repeat(s) per scenario, {s.episodes} episodes, {s.minutes} min.</p>
+      <p className="small muted">{s.changes} proposed changes ({s.regressions} regressions, {s.benign} benign) on {s.skills} skills, {s.repeats} repeat(s) per scenario, {s.episodes} episodes.</p>
       <div className="grid2">
         <div>
           <p className="small"><b>Regressions blocked</b> (higher is better)</p>

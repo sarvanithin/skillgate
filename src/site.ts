@@ -31,7 +31,7 @@ export interface BackendSection {
 
 export interface Experiment {
   generated: string;
-  changeSet: { total: number; regressions: number; benign: number; operatorGenerated: number; handWritten: number; teams: number; skills: number; scenarios: number };
+  changeSet: { total: number; regressions: number; benign: number; operatorGenerated: number; handWritten: number; modelParaphrased?: number; teams: number; skills: number; scenarios: number };
   deterministic?: BackendSection;
   ollama?: BackendSection;
 }

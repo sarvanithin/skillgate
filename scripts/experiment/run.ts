@@ -208,6 +208,7 @@ const merged = {
   changeSet: {
     total: changes.length, regressions: changes.filter((c) => c.label === 'regression').length, benign: changes.filter((c) => c.label === 'benign').length,
     operatorGenerated: changes.filter((c) => c.origin.startsWith('agentmutant')).length, handWritten: changes.filter((c) => c.origin === 'hand').length,
+    modelParaphrased: changes.filter((c) => c.origin.startsWith('ollama')).length,
     teams: reg.teams.size, skills: v1.size, scenarios: [...reg.suites.values()].reduce((a, s) => a + s.scenarios.length, 0),
   },
   [key]: section,

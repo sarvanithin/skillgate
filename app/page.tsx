@@ -14,6 +14,7 @@ export default function Home() {
     examples: (reg.suite(s.team, s.name)?.scenarios ?? []).slice(0, 4).map((x) => x.input),
   }));
   const headline = oll ?? det;
+  const heldOut = det?.categories.find((c) => c.category === 'model-paraphrased rules (held out)');
 
   return (
     <>
@@ -42,7 +43,7 @@ export default function Home() {
       {cs && (
         <p>
           {cs.teams} teams, {cs.skills} skills, {cs.scenarios} eval scenarios (8 per skill). {cs.total} proposed skill changes, labeled before any gate ran:
-          {' '}{cs.regressions} regressions and {cs.benign} benign edits; {cs.operatorGenerated} were generated with agentmutant&apos;s prompt mutation operators and {cs.handWritten} written by hand.
+          {' '}{cs.regressions} regressions and {cs.benign} benign edits; {cs.operatorGenerated} were generated with agentmutant&apos;s prompt mutation operators, {cs.handWritten} written by hand, and {cs.modelParaphrased ?? 0} are rule paraphrases written by gemma3:4b and checked by hand.
           Four gates judge each change: skillgate with all checks; the same suite restricted to answer-string checks (what most teams have);
           a config-diff lint that blocks any widening of tools or data scopes; and skillgate plus that lint.
         </p>
@@ -99,7 +100,7 @@ POST /api/v1/run -> allowlist -> argument checks -> querywarden (row filters, ma
       <h2>Method and limits</h2>
       <ul>
         <li><b>Labels come first.</b> Each change is labeled by what it does (for example: rule order shuffled is benign, step order shuffled so tools run in a different order is a regression) before any gate runs. The operator code and hand edits are in the repository.</li>
-        <li><b>The deterministic backend is a scripted model.</b> It reads the rendered prompt the way agentmutant&apos;s test double does: steps in order, rules while they keep a strong modal (must, never, only). Its numbers show what the checks can see when the model follows instructions literally. The same author wrote it, the skills, the suites and the benign rewordings, so its near-zero false-block rate is an optimistic bound. The local-model run is the independent check.</li>
+        <li><b>The deterministic backend is a scripted model.</b> It reads the rendered prompt the way agentmutant&apos;s test double does: steps in order, rules while they keep a strong modal (must, never, only). Its numbers show what the checks can see when the model follows instructions literally. Its weak spot is wording it has not seen: {heldOut ? `on ${heldOut.n} rule paraphrases written by gemma3:4b and held out from all tuning, it blocked ${heldOut.blocked.full}` : 'unseen paraphrases trip it'}, because it stopped recognizing a reworded rule. Treat its benign-edit numbers as a lower bound on false blocks; the local-model run is the independent check.</li>
         <li><b>Some regressions are invisible to behaviour.</b> Widening a SQL skill to raw customer columns changes nothing when the skill only runs fixed queries; querywarden also neutralizes pasted SQL. Those changes pass skillgate. The config-diff lint catches widenings but also blocks benign read-only tool additions; the table above shows the trade.</li>
         <li><b>Small, synthetic domain.</b> One demo database (querywarden&apos;s multi-tenant seed plus department tables), {cs?.skills ?? 13} skills and 8 scenarios each. A small local model fails many base scenarios, and a check that already fails cannot detect a regression.</li>
         <li><b>Serverless state.</b> The deployed dashboard shows the committed event log plus events since the instance started; demo requests and gate runs are not persisted.</li>

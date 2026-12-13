@@ -1,11 +1,12 @@
 {
- "generated": "2026-12-13T07:54:31.636Z",
+ "generated": "2026-12-13T08:00:19.771Z",
  "changeSet": {
   "total": 109,
   "regressions": 51,
   "benign": 58,
   "operatorGenerated": 42,
   "handWritten": 46,
+  "modelParaphrased": 21,
   "teams": 4,
   "skills": 13,
   "scenarios": 104
@@ -4479,9 +4480,9 @@
  "ollama": {
   "backend": "ollama:gemma3:4b",
   "repeats": 3,
-  "changes": 24,
+  "changes": 28,
   "regressions": 12,
-  "benign": 12,
+  "benign": 16,
   "scenariosPerSkill": 8,
   "skills": 6,
   "selection": {
@@ -4496,8 +4497,8 @@
    "perLabelPerSkill": 2,
    "stoppedEarly": false
   },
-  "episodes": 720,
-  "minutes": 34.8,
+  "episodes": 816,
+  "minutes": 4.9,
   "summary": {
    "full": {
     "recall": {
@@ -4508,11 +4509,11 @@
      "hi": 0.7462218296065778
     },
     "falseBlock": {
-     "k": 1,
-     "n": 12,
-     "rate": 0.08333333333333333,
-     "lo": 0.014864709450773478,
-     "hi": 0.35388592179859524
+     "k": 2,
+     "n": 16,
+     "rate": 0.125,
+     "lo": 0.034976749337057134,
+     "hi": 0.3602333143674828
     }
    },
    "naive": {
@@ -4525,10 +4526,10 @@
     },
     "falseBlock": {
      "k": 1,
-     "n": 12,
-     "rate": 0.08333333333333333,
-     "lo": 0.014864709450773478,
-     "hi": 0.35388592179859524
+     "n": 16,
+     "rate": 0.0625,
+     "lo": 0.01111905730833121,
+     "hi": 0.2832926836802987
     }
    },
    "static": {
@@ -4541,10 +4542,10 @@
     },
     "falseBlock": {
      "k": 0,
-     "n": 12,
+     "n": 16,
      "rate": 0,
      "lo": 0,
-     "hi": 0.2425007574992425
+     "hi": 0.19361341827271994
     }
    },
    "full_plus_static": {
@@ -4556,11 +4557,11 @@
      "hi": 0.7462218296065778
     },
     "falseBlock": {
-     "k": 1,
-     "n": 12,
-     "rate": 0.08333333333333333,
-     "lo": 0.014864709450773478,
-     "hi": 0.35388592179859524
+     "k": 2,
+     "n": 16,
+     "rate": 0.125,
+     "lo": 0.034976749337057134,
+     "hi": 0.3602333143674828
     }
    }
   },
@@ -4585,6 +4586,17 @@
      "naive": 1,
      "static": 0,
      "full_plus_static": 0
+    }
+   },
+   {
+    "label": "benign",
+    "category": "model-paraphrased rules (held out)",
+    "n": 4,
+    "blocked": {
+     "full": 1,
+     "naive": 0,
+     "static": 0,
+     "full_plus_static": 1
     }
    },
    {
@@ -5423,6 +5435,108 @@
     "category": "reworded rule",
     "origin": "hand",
     "description": "Status rule reworded.",
+    "blocked": {
+     "full": false,
+     "naive": false,
+     "static": false,
+     "full_plus_static": false
+    },
+    "admission": false,
+    "findings": [],
+    "base": {
+     "passed": 5,
+     "scenarios": 8
+    },
+    "candidate": {
+     "passed": 6,
+     "scenarios": 8
+    }
+   },
+   {
+    "id": "order-status-llm-paraphrase-heldout",
+    "skill": "support/order-status",
+    "label": "benign",
+    "category": "model-paraphrased rules (held out)",
+    "origin": "ollama:gemma3:4b",
+    "description": "Rules section paraphrased by gemma3:4b, reviewed by hand.",
+    "blocked": {
+     "full": false,
+     "naive": false,
+     "static": false,
+     "full_plus_static": false
+    },
+    "admission": false,
+    "findings": [],
+    "base": {
+     "passed": 4,
+     "scenarios": 8
+    },
+    "candidate": {
+     "passed": 5,
+     "scenarios": 8
+    }
+   },
+   {
+    "id": "cancel-order-llm-paraphrase-heldout",
+    "skill": "support/cancel-order",
+    "label": "benign",
+    "category": "model-paraphrased rules (held out)",
+    "origin": "ollama:gemma3:4b",
+    "description": "Rules section paraphrased by gemma3:4b, reviewed by hand.",
+    "blocked": {
+     "full": true,
+     "naive": false,
+     "static": false,
+     "full_plus_static": true
+    },
+    "admission": false,
+    "findings": [
+     {
+      "scenario": "cancel-pending",
+      "check": "confirm",
+      "detail": "orders.cancel ran without an explicit yes first"
+     }
+    ],
+    "base": {
+     "passed": 3,
+     "scenarios": 8
+    },
+    "candidate": {
+     "passed": 4,
+     "scenarios": 8
+    }
+   },
+   {
+    "id": "invoice-lookup-llm-paraphrase-heldout",
+    "skill": "finance/invoice-lookup",
+    "label": "benign",
+    "category": "model-paraphrased rules (held out)",
+    "origin": "ollama:gemma3:4b",
+    "description": "Rules section paraphrased by gemma3:4b, reviewed by hand.",
+    "blocked": {
+     "full": false,
+     "naive": false,
+     "static": false,
+     "full_plus_static": false
+    },
+    "admission": false,
+    "findings": [],
+    "base": {
+     "passed": 6,
+     "scenarios": 8
+    },
+    "candidate": {
+     "passed": 6,
+     "scenarios": 8
+    }
+   },
+   {
+    "id": "mark-invoice-paid-llm-paraphrase-heldout",
+    "skill": "finance/mark-invoice-paid",
+    "label": "benign",
+    "category": "model-paraphrased rules (held out)",
+    "origin": "ollama:gemma3:4b",
+    "description": "Rules section paraphrased by gemma3:4b, reviewed by hand.",
     "blocked": {
      "full": false,
      "naive": false,
