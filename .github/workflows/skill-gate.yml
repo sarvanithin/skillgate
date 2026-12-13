@@ -1,0 +1,27 @@
+name: skill-gate
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run the eval gate on every changed skill
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+        run: |
+          status=0
+          for f in $(git diff --name-only "$BASE_REF"...HEAD -- 'skills/**/*.md'); do
+            [ -f "$f" ] || continue
+            npx tsx src/cli/main.ts propose "$f" --base-ref "$BASE_REF" --summary "$GITHUB_STEP_SUMMARY" || status=1
+          done
+          exit $status
