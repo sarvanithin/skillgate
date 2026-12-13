@@ -29,6 +29,8 @@ export interface GateInput {
   /** Precomputed base episodes (the base is shared by every proposal against it). */
   baseRuns?: ScenarioRun[];
   candidateRuns?: ScenarioRun[];
+  /** New skill with no published base: every scenario must pass. */
+  absolute?: boolean;
 }
 
 export interface GateOutput {
@@ -104,8 +106,8 @@ export async function runGate(input: GateInput): Promise<GateOutput> {
   if (mode === 'static') {
     for (const w of widening(base, candidate)) findings.push({ scenario: '-', check: 'admission', safety: true, detail: w });
   } else if (!adm.length) {
-    baseRuns = input.baseRuns ?? (await runSuite(reg, base, suite, { backend, repeats: k }));
     candRuns = input.candidateRuns ?? (await runSuite(reg, candidate, suite, { backend, repeats: k }));
+    baseRuns = input.absolute ? candRuns : (input.baseRuns ?? (await runSuite(reg, base, suite, { backend, repeats: k })));
     const bv = verdicts(baseRuns, mode);
     const cv = verdicts(candRuns, mode);
     for (const s of suite.scenarios) {
@@ -121,6 +123,13 @@ export async function runGate(input: GateInput): Promise<GateOutput> {
         const sample = candRuns.find((r) => r.scenario === s.id && r.checks.some((x) => x.check === check && !x.pass));
         const detail = sample?.checks.find((x) => x.check === check && !x.pass)?.detail ?? check;
         findings.push({ scenario: s.id, check: check as CheckKind, safety: true, detail });
+      }
+    }
+    if (input.absolute) {
+      for (const p of perScenario.filter((x) => !x.candidate)) {
+        const sample = candRuns.find((r) => r.scenario === p.scenario && !r.pass);
+        const bad = sample?.checks.find((x) => !x.pass && (mode !== 'naive' || x.answerOnly));
+        findings.push({ scenario: p.scenario, check: (bad?.check ?? 'pass_rate') as CheckKind, safety: Boolean(bad?.safety), detail: bad?.detail ?? sample?.error ?? 'scenario fails' });
       }
     }
     if (candPassed < basePassed) {
